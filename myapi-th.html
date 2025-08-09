@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เอกสารโปรเจกต์ MyAPI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        h1, h2 { color: #2c3e50; }
+        pre { background: #f4f4f4; padding: 1em; border-radius: 5px; }
+        ul { margin-bottom: 1em; }
+    </style>
+</head>
+<body>
+    <h1>เอกสารโปรเจกต์ MyAPI</h1>
+    <h2>ภาพรวม</h2>
+    <p>โปรเจกต์นี้เป็น Spring Boot RESTful API สำหรับจัดการสินค้ามือถือ โดยใช้ฐานข้อมูล SQLite รองรับ CRUD และมี Swagger UI สำหรับเอกสารและทดสอบ API</p>
+
+    <h2>เทคโนโลยีที่ใช้</h2>
+    <ul>
+        <li>Spring Boot 3.x</li>
+        <li>SQLite (ผ่าน JDBC)</li>
+        <li>Spring Web</li>
+        <li>Spring JDBC</li>
+        <li>Swagger UI (springdoc-openapi)</li>
+    </ul>
+
+    <h2>ขั้นตอนการสร้าง</h2>
+    <ol>
+        <li><strong>สร้างโปรเจกต์ Spring Boot</strong><br>
+            เพิ่ม dependencies: spring-boot-starter-web, spring-boot-starter-jdbc, sqlite-jdbc, springdoc-openapi-starter-webmvc-ui
+        </li>
+        <li><strong>ตั้งค่า SQLite</strong><br>
+            <pre>spring.datasource.url=jdbc:sqlite:products.db
+spring.datasource.driver-class-name=org.sqlite.JDBC</pre>
+        </li>
+        <li><strong>สร้าง Product Model</strong><br>
+            สร้างคลาส POJO <code>Product</code> มีฟิลด์: id, name, brand, price
+        </li>
+        <li><strong>สร้าง ProductRepository</strong><br>
+            ใช้ Spring JdbcTemplate สำหรับ CRUD (findAll, findById, save, update, delete)
+        </li>
+        <li><strong>สร้าง ProductController</strong><br>
+            สร้าง REST endpoints: GET, POST, PUT, DELETE ที่ <code>/api/products</code>
+        </li>
+        <li><strong>สร้างตารางและข้อมูลตัวอย่าง</strong><br>
+            <pre>CREATE TABLE IF NOT EXISTS product (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    price REAL NOT NULL
+);
+INSERT INTO product (name, brand, price) VALUES
+    ('iPhone 15 Pro', 'Apple', 42900.0),
+    ('Galaxy S24 Ultra', 'Samsung', 39900.0),
+    ('Xiaomi 14', 'Xiaomi', 24990.0),
+    ('Pixel 8 Pro', 'Google', 34900.0);</pre>
+        </li>
+        <li><strong>เปิดใช้งาน Swagger UI</strong><br>
+            เพิ่ม dependency springdoc-openapi<br>
+            เข้าใช้งาน Swagger ที่ <code>http://localhost:8080/swagger-ui/index.html</code> หลังรันแอป
+        </li>
+    </ol>
+
+    <h2>วิธีการรัน</h2>
+    <ol>
+        <li>สร้างโปรเจกต์:<br>
+            <pre>./mvnw clean package</pre>
+        </li>
+        <li>รันแอปพลิเคชัน:<br>
+            <pre>./mvnw spring-boot:run</pre>
+        </li>
+        <li>ทดสอบ API ผ่าน Swagger UI หรือ curl/Postman</li>
+    </ol>
+
+    <h2>API Endpoints</h2>
+    <ul>
+        <li><code>GET /api/products</code> : ดูสินค้าทั้งหมด</li>
+        <li><code>GET /api/products/{id}</code> : ดูสินค้าตาม id</li>
+        <li><code>POST /api/products</code> : เพิ่มสินค้าใหม่</li>
+        <li><code>PUT /api/products/{id}</code> : แก้ไขสินค้า</li>
+        <li><code>DELETE /api/products/{id}</code> : ลบสินค้า</li>
+    </ul>
+
+    <h2>หมายเหตุ</h2>
+    <ul>
+        <li>โปรเจกต์นี้ใช้ JDBC ในการเชื่อมต่อฐานข้อมูล (ไม่ใช้ JPA)</li>
+        <li>SQLite เหมาะสำหรับการพัฒนาและทดสอบ</li>
+        <li>Swagger UI ใช้สำหรับดูเอกสารและทดสอบ API แบบ interactive</li>
+    </ul>
+</body>
+</html>
+

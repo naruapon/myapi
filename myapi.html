@@ -1,0 +1,92 @@
+แล<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MyAPI Project Documentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; }
+        h1, h2 { color: #2c3e50; }
+        pre { background: #f4f4f4; padding: 1em; border-radius: 5px; }
+        ul { margin-bottom: 1em; }
+    </style>
+</head>
+<body>
+    <h1>MyAPI Project Documentation</h1>
+    <h2>Overview</h2>
+    <p>This project is a Spring Boot RESTful API for managing mobile products using SQLite as the database. It supports CRUD operations and provides Swagger UI for API documentation and testing.</p>
+
+    <h2>Technology Stack</h2>
+    <ul>
+        <li>Spring Boot 3.x</li>
+        <li>SQLite (via JDBC)</li>
+        <li>Spring Web</li>
+        <li>Spring JDBC</li>
+        <li>Swagger UI (springdoc-openapi)</li>
+    </ul>
+
+    <h2>Setup Steps</h2>
+    <ol>
+        <li><strong>Create Spring Boot Project</strong><br>
+            Add dependencies: spring-boot-starter-web, spring-boot-starter-jdbc, sqlite-jdbc, springdoc-openapi-starter-webmvc-ui.
+        </li>
+        <li><strong>Configure SQLite</strong><br>
+            <pre>spring.datasource.url=jdbc:sqlite:products.db
+spring.datasource.driver-class-name=org.sqlite.JDBC</pre>
+        </li>
+        <li><strong>Create Product Model</strong><br>
+            Define a POJO class <code>Product</code> with fields: id, name, brand, price.
+        </li>
+        <li><strong>Create ProductRepository</strong><br>
+            Use Spring JdbcTemplate for CRUD operations (findAll, findById, save, update, delete).
+        </li>
+        <li><strong>Create ProductController</strong><br>
+            Implement REST endpoints: GET, POST, PUT, DELETE for <code>/api/products</code>.
+        </li>
+        <li><strong>Create Database Table and Seed Data</strong><br>
+            <pre>CREATE TABLE IF NOT EXISTS product (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    price REAL NOT NULL
+);
+INSERT INTO product (name, brand, price) VALUES
+    ('iPhone 15 Pro', 'Apple', 42900.0),
+    ('Galaxy S24 Ultra', 'Samsung', 39900.0),
+    ('Xiaomi 14', 'Xiaomi', 24990.0),
+    ('Pixel 8 Pro', 'Google', 34900.0);</pre>
+        </li>
+        <li><strong>Enable Swagger UI</strong><br>
+            Add springdoc-openapi dependency.<br>
+            Access Swagger at <code>http://localhost:8080/swagger-ui/index.html</code> after running the app.
+        </li>
+    </ol>
+
+    <h2>How to Run</h2>
+    <ol>
+        <li>Build the project:<br>
+            <pre>./mvnw clean package</pre>
+        </li>
+        <li>Start the application:<br>
+            <pre>./mvnw spring-boot:run</pre>
+        </li>
+        <li>Test API via Swagger UI or tools like curl/Postman.</li>
+    </ol>
+
+    <h2>API Endpoints</h2>
+    <ul>
+        <li><code>GET /api/products</code> : List all products</li>
+        <li><code>GET /api/products/{id}</code> : Get product by ID</li>
+        <li><code>POST /api/products</code> : Add new product</li>
+        <li><code>PUT /api/products/{id}</code> : Update product</li>
+        <li><code>DELETE /api/products/{id}</code> : Delete product</li>
+    </ul>
+
+    <h2>Notes</h2>
+    <ul>
+        <li>The project uses JDBC for database access (no JPA).</li>
+        <li>SQLite is used for local development and testing.</li>
+        <li>Swagger UI provides interactive API documentation.</li>
+    </ul>
+</body>
+</html>
+
